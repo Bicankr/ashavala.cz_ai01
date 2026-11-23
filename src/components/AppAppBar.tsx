@@ -1,19 +1,15 @@
 "use client";
-import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
-import MenuIcon from "@mui/icons-material/Menu";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
-import Drawer from "@mui/material/Drawer";
-import IconButton from "@mui/material/IconButton";
-import MenuItem from "@mui/material/MenuItem";
 import { styled } from "@mui/material/styles";
 import Toolbar from "@mui/material/Toolbar";
 
-import { Link, MenuList } from "@mui/material";
+import { Link } from "@mui/material";
 import * as React from "react";
 import { Logo } from "./Logo";
+import MobileMenu from "./MobileMenu";
 
 const StyledToolbar = styled(Toolbar)(({ theme }) => ({
   display: "flex",
@@ -115,97 +111,19 @@ export default function AppAppBar() {
                   Časté dotazy
                 </Button>
               </Link>
-              <Link href="/?img=den">
-                <Button variant="outlined">Den</Button>
-              </Link>
-              <Link href="/?img=noc">
-                <Button variant="outlined">Noc</Button>
+              <Link href="#kontakt">
+                <Button
+                  sx={{ color: "black", textTransform: "none", mt: "5px" }}
+                  size="small"
+                >
+                  Kontakt
+                </Button>
               </Link>
             </Box>
           </Box>
 
           <Box sx={{ display: { xs: "flex", md: "none" }, gap: 1 }}>
-            <IconButton aria-label="Menu button" onClick={toggleDrawer(true)}>
-              <MenuIcon />
-            </IconButton>
-            <Drawer
-              anchor="top"
-              open={open}
-              onClose={toggleDrawer(false)}
-              slotProps={{
-                paper: {
-                  sx: {
-                    top: "var(--template-frame-height, 0px)",
-                  },
-                },
-              }}
-            >
-              <Box sx={{ p: 2, backgroundColor: "background.default" }}>
-                <Box
-                  sx={{
-                    display: "flex",
-                    justifyContent: "flex-end",
-                  }}
-                >
-                  <IconButton onClick={toggleDrawer(false)}>
-                    <CloseRoundedIcon />
-                  </IconButton>
-                </Box>
-
-                <MenuList>
-                  <Link href="/?img=den">
-                    <Button variant="outlined">Den</Button>
-                  </Link>
-                  <Link href="/?img=noc">
-                    <Button variant="outlined">Noc</Button>
-                  </Link>
-
-                  <Link
-                    href="#sluzby"
-                    onClick={toggleDrawer(false)}
-                    sx={{ width: "200px" }}
-                  >
-                    <MenuItem>Služby</MenuItem>
-                  </Link>
-                  <Link
-                    href="#cenik"
-                    onClick={toggleDrawer(false)}
-                    sx={{ width: "200px" }}
-                  >
-                    <MenuItem>Ceník</MenuItem>
-                  </Link>
-
-                  <Link
-                    href="#prihlaska"
-                    onClick={toggleDrawer(false)}
-                    sx={{ width: "200px" }}
-                  >
-                    <MenuItem>Přihláška</MenuItem>
-                  </Link>
-                  <Link
-                    href="#vozidla"
-                    onClick={toggleDrawer(false)}
-                    sx={{ width: "200px" }}
-                  >
-                    <MenuItem>Vozidla</MenuItem>
-                  </Link>
-                  <Link
-                    href="#hodnoceni"
-                    onClick={toggleDrawer(false)}
-                    sx={{ width: "200px" }}
-                  >
-                    <MenuItem>Hodnocení</MenuItem>
-                  </Link>
-                  <Link
-                    href="#castedotazy"
-                    onClick={toggleDrawer(false)}
-                    sx={{ width: "200px" }}
-                  >
-                    <MenuItem>Časté dotazy</MenuItem>
-                  </Link>
-                </MenuList>
-              </Box>
-            </Drawer>
+            <MobileMenu />
           </Box>
 
           <Box

@@ -3,6 +3,7 @@ import Cenik from "@/components/Cenik";
 import FAQ from "@/components/FAQ";
 import Footer from "@/components/Footer";
 import Home from "@/components/Home";
+import Kontakt from "@/components/Kontakt";
 import ONas from "@/components/ONas";
 import Prihlaska from "@/components/Prihlaska";
 import Skupiny from "@/components/Skupiny";
@@ -42,6 +43,7 @@ async function Results(props: { img?: string }) {
       <Prihlaska />
       <Vozidla />
       <FAQ />
+      <Kontakt />
       <Footer />
     </Stack>
   );
