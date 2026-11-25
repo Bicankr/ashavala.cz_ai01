@@ -9,7 +9,7 @@ export default async function Skupiny() {
   "use cache";
   return (
     <Box>
-      <Container sx={{}}>
+      <Container>
         <Box
           sx={{
             display: "flex",
@@ -18,7 +18,6 @@ export default async function Skupiny() {
             gap: 2,
             position: "relative",
             overflow: "hidden",
-
             backgroundImage: `linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.5)), url('/povrch.webp')`,
           }}
         >

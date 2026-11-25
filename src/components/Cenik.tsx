@@ -7,8 +7,8 @@ const oswald = Oswald({ subsets: ["latin"], weight: "400" });
 export default async function Cenik() {
   "use cache";
   return (
-    <Box id="cenik" sx={{ mt: 5 }}>
-      <Container sx={{ mt: 13 }}>
+    <Box sx={{ scrollMarginTop: { xs: "80px", sm: "80px" } }} id="cenik">
+      <Container sx={{ mt: 1 }}>
         <Box
           sx={{
             display: "flex",

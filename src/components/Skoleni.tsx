@@ -8,7 +8,7 @@ import Image from "next/image";
 export default function Skoleni() {
   return (
     <Box
-      id="home"
+      id="skoleni"
       sx={(theme) => ({
         width: "100%",
         background: "linear-gradient(180deg, #ebf0f7 0%, #c7cfdb 100%)",

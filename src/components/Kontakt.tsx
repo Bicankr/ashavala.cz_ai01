@@ -16,8 +16,8 @@ import Typography from "@mui/material/Typography";
 export default function Kontakt() {
   const gridSize = { xs: 12, sm: 12, md: 12, lg: 12 };
   return (
-    <Box id="kontakt" sx={{ mt: 5 }}>
-      <Container sx={{ mt: 13, mb: 13 }}>
+    <Box sx={{ scrollMarginTop: { xs: "80px", sm: "80px" } }} id="kontakt">
+      <Container sx={{ mt: 1 }}>
         <Box
           sx={{
             display: "flex",

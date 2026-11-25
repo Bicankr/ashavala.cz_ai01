@@ -69,8 +69,8 @@ export default function FAQ() {
   );
 
   return (
-    <Box id="castedotazy" sx={{ mt: 5 }}>
-      <Container sx={{ mt: 13, mb: 13 }}>
+    <Box sx={{ scrollMarginTop: { xs: "80px", sm: "80px" } }} id="castedotazy">
+      <Container sx={{ mt: 1 }}>
         <Box
           sx={{
             display: "flex",
@@ -97,7 +97,7 @@ export default function FAQ() {
                   }}
                   variant="h4"
                 >
-                  Časté otázky
+                  Časté dotazy
                 </Typography>
               </Box>
             </Grid>

@@ -36,7 +36,7 @@ async function Results(props: { img?: string }) {
   return (
     <Stack>
       <AppAppBar />
-      <Home img={props.img} />
+      <Home />
       <Skupiny />
       <ONas />
       <Cenik />

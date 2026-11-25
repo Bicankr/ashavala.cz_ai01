@@ -1,12 +1,12 @@
 allowBuilds:
   unrs-resolver: false
 minimumReleaseAgeExclude:
-  - '@types/node@26.6.5 || 26.6.6'
+  - '@types/node@26.6.5 || 26.6.6 || 26.6.7 || 26.6.10'
   - nodemailer@10.1.0 || 10.1.1 || 10.1.2 || 10.2.0 || 10.2.1 || 10.4.0 || 10.6.1
   - react-hook-form@7.90.0
   - zod@4.6.6 || 4.6.7
   - kareem@3.4.1
-  - mongoose@9.11.2 || 9.11.3 || 9.12.2 || 9.12.3
+  - mongoose@9.11.2 || 9.11.3 || 9.12.2 || 9.12.3 || 9.13.0 || 9.13.1
   - '@next/env@16.4.1 || 16.4.2 || 16.4.4 || 16.4.5'
   - '@next/eslint-plugin-next@16.4.1 || 16.4.2 || 16.4.4 || 16.4.5'
   - '@next/swc-darwin-arm64@16.4.1 || 16.4.2 || 16.4.4 || 16.4.5'
@@ -23,7 +23,7 @@ minimumReleaseAgeExclude:
   - react@19.3.1
   - '@mui/x-date-pickers@9.16.0 || 9.17.0 || 9.18.0'
   - '@mui/x-internals@9.16.0 || 9.17.0 || 9.18.0'
-  - '@hookform/resolvers@6.0.1 || 6.0.2 || 7.0.2 || 7.0.5 || 7.0.6 || 7.0.7 || 7.0.8'
+  - '@hookform/resolvers@6.0.1 || 6.0.2 || 7.0.2 || 7.0.5 || 7.0.6 || 7.0.7 || 7.0.8 || 7.0.9'
   - react-toastify@11.2.0
   - eslint@10.14.0
   - '@mui/core-downloads-tracker@9.6.0'
@@ -36,3 +36,4 @@ minimumReleaseAgeExclude:
   - '@mui/system@9.6.0'
   - '@mui/types@9.6.0'
   - '@mui/utils@9.6.0'
+  - '@types/react@19.3.1 || 19.3.2 || 19.3.3'
