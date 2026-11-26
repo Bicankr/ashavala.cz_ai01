@@ -97,6 +97,8 @@ export default function Carousel({ slides }: { slides: readonly HeroSlide[] }) {
                     maxWidth: 680,
                     p: { xs: 3, md: 7 },
                     alignItems: "flex-start",
+                    background:
+                      "linear-gradient(0deg, rgba(0,0,0,.58), rgba(0,0,0,.18))",
                   }}
                 >
                   <Typography

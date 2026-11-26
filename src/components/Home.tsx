@@ -32,18 +32,25 @@ export default function Home(props: { img?: string }) {
               cta: { label: "Přihláška", href: "#prihlaska" },
             },
             {
-              id: "kolekce",
+              id: "vozidla",
               image: "/olomouc-kamiq.png",
               title: "Autoškola Havala",
               description: "Moderní vozidla",
               cta: { label: "Prohlédnout", href: "/#vozidla" },
             },
             {
-              id: "hory",
-              image: "/olomouc-scala.png",
-              title: "Autoškola Havala",
-              description: "Široký vozový park",
-              cta: { label: "Prohlédnout", href: "/#vozidla" },
+              id: "skoleni",
+              image: "/SkoleniRidicu.webp",
+              title: "Školení řidičů",
+              description: "Školení řidičů",
+              cta: { label: "Přihláška", href: "/#prihlaska" },
+            },
+            {
+              id: "motorky",
+              image: "/VycvikMotorky.webp",
+              title: "Výcvik pro skupiny A",
+              description: "Výcvik pro skupiny A",
+              cta: { label: "Přihláška", href: "/#prihlaska" },
             },
           ]}
         />

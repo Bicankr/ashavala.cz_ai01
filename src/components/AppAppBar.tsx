@@ -6,7 +6,6 @@ import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
 import { styled } from "@mui/material/styles";
 import Toolbar from "@mui/material/Toolbar";
-import Image from "next/image";
 import * as React from "react";
 import { Logo } from "./Logo";
 import MobileMenu from "./MobileMenu";
@@ -59,15 +58,6 @@ export default function AppAppBar() {
                   width: "100%",
                 }}
               >
-                <Button component={Link} href="#home">
-                  <Image
-                    src="/LogoAutoskola2.svg"
-                    alt="Název firmy"
-                    width={180}
-                    height={46}
-                    priority
-                  />
-                </Button>
                 <Button
                   component={Link}
                   href="#onas"

@@ -1,7 +1,7 @@
 allowBuilds:
   unrs-resolver: false
 minimumReleaseAgeExclude:
-  - '@types/node@26.6.5 || 26.6.6 || 26.6.7 || 26.6.10'
+  - '@types/node@26.6.5 || 26.6.6 || 26.6.7 || 26.6.10 || 26.6.11'
   - nodemailer@10.1.0 || 10.1.1 || 10.1.2 || 10.2.0 || 10.2.1 || 10.4.0 || 10.6.1
   - react-hook-form@7.90.0
   - zod@4.6.6 || 4.6.7
