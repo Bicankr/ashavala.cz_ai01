@@ -29,12 +29,20 @@ export default async function ZahajeniKurzuOstatni() {
         </Typography>
         <Typography>Ostatní kurzy jsou zahajovány průběžně</Typography>
         <br />
-        <Box
+        {/* <Box
           sx={{
             display: "flex",
             flexWrap: "wrap",
             gap: 2,
             position: "relative",
+          }}
+        > */}
+        <Box
+          sx={{
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "space-between",
+            alignItems: "center",
           }}
         >
           <Pictogram src="/Skupiny/AM.svg" />
@@ -51,8 +59,8 @@ export default async function ZahajeniKurzuOstatni() {
 
 const Pictogram = (props: { src: string }) => {
   return (
-    <Box sx={{ p: 1 }}>
-      <Image src={props.src} width={50} alt="Piktogram" height={25} />
+    <Box sx={{ p: 0 }}>
+      <Image src={props.src} width={80} alt="Piktogram" height={40} />
     </Box>
   );
 };
