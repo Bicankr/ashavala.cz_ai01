@@ -67,12 +67,15 @@ export default function PrihlaskaVyberSkupin(props: TProps) {
           boxShadow: 10,
           border: 1,
           borderColor: "lightgray",
-          backgroundColor: "rgb(0, 0, 0 , .01)",
           m: 0,
           p: 0,
         }}
       >
-        <CardContent sx={{ backgroundColor: "white" }}>
+        <CardContent
+          sx={{
+            background: "linear-gradient(135deg, #f3f7fa 0%, #c6cfdb 100%)",
+          }}
+        >
           <Typography variant="subtitle2">Které skupiny máte</Typography>
           <FormGroup>
             <Stack direction={"row"} useFlexGap sx={{ flexWrap: "wrap" }}>
@@ -147,7 +150,8 @@ export default function PrihlaskaVyberSkupin(props: TProps) {
     <Card
       sx={{
         boxShadow: 10,
-        border: 1,
+        background: "linear-gradient(135deg, #f3f7fa 0%, #c6cfdb 100%)",
+
         borderColor: "lightgray",
         m: 0,
         p: 0,

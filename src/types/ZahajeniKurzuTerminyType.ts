@@ -5,7 +5,7 @@ export const zZahajeniKurzuTerminy = z.object({
   skupina: zSkupinyVycet,
   datum: z.iso
     .date({
-      error: "Zadej platné datum ve formátu DD-MM-YYYY",
+      error: "Zadej platné datum ve formátu DD.MM.YYYY",
     })
     .transform((datum) => new Date(datum))
     .meta({

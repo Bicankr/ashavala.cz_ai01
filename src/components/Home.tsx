@@ -15,6 +15,7 @@ import Image from "next/image";
 import React from "react";
 import Carousel from "./Carousel";
 import { ChlubCard } from "./HmomeLib";
+
 const oswald = Oswald({ subsets: ["latin"], weight: "400" });
 
 export default function Home(props: { img?: string }) {

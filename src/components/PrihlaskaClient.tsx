@@ -230,6 +230,7 @@ export default function PrihlaskaClient() {
               maxWidth: "400px",
               mt: 1,
               backgroundColor: "white",
+              background: "linear-gradient(135deg, #f3f7fa 0%, #c6cfdb 100%)",
               p: 1,
             }}
           >

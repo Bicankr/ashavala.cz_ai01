@@ -100,7 +100,7 @@ const Polozka = (props: TPolozka) => {
               alt="Group B"
               fill
               sizes="300px"
-              style={{ objectFit: "fill" }}
+              style={{ objectFit: "cover" }}
             />
           </div>
           <Box
@@ -136,7 +136,7 @@ const data: TPolozka[] = [
   },
   {
     text: "Zkušení a trpěliví instruktoři",
-    picture: "/Instruktor.webp",
+    picture: "/Instruktor2.webp",
     barvaTextu: "black",
   },
   { text: "Úspěšnost 99% +", picture: "/Uspesnost.webp", barvaTextu: "black" },
@@ -146,8 +146,8 @@ const data: TPolozka[] = [
     barvaTextu: "white",
   },
   {
-    text: "Teoretická výuka živě i\u00A0on\u2011line",
-    picture: "/GoogleMeet.webp",
+    text: "Materiály pro teoretickou  výuku \u00A0on\u2011line",
+    picture: "/TeoretickaVyuka.webp",
     barvaTextu: "white",
   },
   {

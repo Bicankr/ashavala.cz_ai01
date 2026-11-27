@@ -16,7 +16,7 @@ function Copyright() {
       >
         Autoškola Havala
       </Link>{" "}
-      {new Date().getFullYear()}
+      2026
     </Typography>
   );
 }

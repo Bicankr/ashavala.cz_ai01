@@ -112,7 +112,12 @@ export function AutoForm<T extends z.ZodObject<any>>(props: AutoFormProps<T>) {
           noValidate
           onInvalid={onInvalid}
         >
-          <Stack spacing={2.5}>
+          <Stack
+            spacing={2.5}
+            sx={{
+              background: "linear-gradient(135deg, #f3f7fa 0%, #c6cfdb 100%)",
+            }}
+          >
             {props.zobrazitPole.map((name) => {
               const fieldSchema = shape[name];
               return (

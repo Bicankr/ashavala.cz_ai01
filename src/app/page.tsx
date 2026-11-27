@@ -4,6 +4,7 @@ import FAQ from "@/components/FAQ";
 import Footer from "@/components/Footer";
 import Home from "@/components/Home";
 import Kontakt from "@/components/Kontakt";
+import Nastenka from "@/components/Nastenka";
 import ONas from "@/components/ONas";
 import Prihlaska from "@/components/Prihlaska";
 import Skupiny from "@/components/Skupiny";
@@ -27,16 +28,15 @@ export default function Page({ searchParams }: TProps) {
 async function Content({ searchParams }: TProps) {
   const { img } = await searchParams;
 
-  return <Results img={img} />;
+  return <Results />;
 }
 
 async function Results(props: { img?: string }) {
-  "use cache";
-
   return (
     <Stack>
       <AppAppBar />
       <Home />
+      <Nastenka />
       <Skupiny />
       <ONas />
       <Cenik />
