@@ -3,7 +3,7 @@ import { Button, Stack, Typography } from "@mui/material";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 
-export default async function PrijmemeUcitele() {
+export default async function NabidkaPrace() {
   return (
     <Card
       sx={{

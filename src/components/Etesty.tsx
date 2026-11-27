@@ -32,7 +32,7 @@ export default async function Etesty() {
         <Typography>Oficiální e-testy na webu ministerstva dopravy</Typography>
         <br />
         <a href="https://etesty.md.gov.cz/" target="_blank">
-          <Stack direction={"row"}>
+          <Stack direction={"row-reverse"}>
             <Button
               variant="contained"
               sx={{ textTransform: "none" }}

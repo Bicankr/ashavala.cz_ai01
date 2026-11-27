@@ -1,8 +1,8 @@
 import { Box, Container } from "@mui/material";
 import { Oswald } from "next/font/google";
+import NabidkaPrace from './<Pictogram src="/Skupiny/D.svg" /NabidkaPrace';
 import DopravniPsycholog from "./DopravniPsycholog";
 import Etesty from "./Etesty";
-import PrijmemeUcitele from "./PrijmemeUcitele.tsx";
 import ZahajeniKurzuOstatni from "./ZahajeniKurzuOstatni";
 import ZahajeniKurzuTerminyNastenka from "./ZahajeniKurzuTerminyNastenka";
 
@@ -26,9 +26,9 @@ export default async function Nastenka() {
         >
           <ZahajeniKurzuTerminyNastenka />
           <ZahajeniKurzuOstatni />
-          <PrijmemeUcitele />
-          <DopravniPsycholog />
           <Etesty />
+          <NabidkaPrace />
+          <DopravniPsycholog />
         </Box>
       </Container>
     </Box>
