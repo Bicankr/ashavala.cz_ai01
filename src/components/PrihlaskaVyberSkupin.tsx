@@ -129,6 +129,7 @@ export default function PrihlaskaVyberSkupin(props: TProps) {
                         width={40}
                         height={40}
                         style={{
+                          objectFit: "contain",
                           opacity: isCheckedVlastnene(skupina?.nazev)
                             ? 1
                             : 0.25,
@@ -205,6 +206,7 @@ export default function PrihlaskaVyberSkupin(props: TProps) {
                       width={40}
                       height={40}
                       style={{
+                        objectFit: "contain",
                         opacity: isCheckedZadane(skupina?.nazev) ? 1 : 0.25,
                       }}
                     />

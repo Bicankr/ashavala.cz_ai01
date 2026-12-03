@@ -98,6 +98,14 @@ export default function AppAppBar() {
 
                 <Button
                   component={Link}
+                  href="#prihlaskaskoleni"
+                  sx={{ color: "black", textTransform: "none", mt: "5px" }}
+                  size="small"
+                >
+                  Školení
+                </Button>
+                <Button
+                  component={Link}
                   href="#castedotazy"
                   sx={{ color: "black", textTransform: "none", mt: "5px" }}
                   size="small"

@@ -47,7 +47,8 @@ export default async function ZahajeniKurzuTerminyNastenka() {
             src="/vozy/Scala4SY5934Uhel.webp"
             width={200}
             alt="Scala"
-            height={100}
+            height={113}
+            style={{ height: "auto" }}
           />
         </Stack>
       </CardContent>

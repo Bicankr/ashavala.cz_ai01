@@ -75,6 +75,7 @@ const Polozka = (props: TPolozka) => {
         sx={{
           textAlign: "center",
           backgroundColor: "rgb(0, 0, 0 , 10%)",
+          background: "linear-gradient(135deg, #406f9e 0%, #97aecc 100%)",
           mt: 1,
           borderRadius: 2,
         }}

@@ -59,6 +59,7 @@ const Polozka = (props: TSkupinyData) => {
           width: "100%",
           textAlign: "center",
           backgroundColor: "rgb(0, 0, 0 , 10%)",
+          background: "linear-gradient(135deg, #406f9e 0%, #97aecc 100%)",
           mt: 1,
           borderRadius: 2,
           pl: 1,
@@ -74,19 +75,6 @@ const Polozka = (props: TSkupinyData) => {
               // style={{ objectFit: "cover" }}
             />
           </div>
-
-          {/* <Image
-            src={props.iconPath}
-            alt="Vozový park"
-            width={250}
-            height={0}
-            priority
-            style={{
-              borderRadius: "2%",
-              width: "250px",
-              height: "auto",
-            }}
-          /> */}
 
           <Box
             sx={{

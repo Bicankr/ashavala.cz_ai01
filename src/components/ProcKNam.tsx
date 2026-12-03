@@ -64,7 +64,8 @@ export default function ProcKNam() {
                     alt="Vozový park"
                     width={250}
                     height={160}
-                    priority
+                    preload
+                    loading="eager"
                     style={{
                       display: "flex",
                       objectFit: "fill",

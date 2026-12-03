@@ -60,7 +60,13 @@ export default async function ZahajeniKurzuOstatni() {
 const Pictogram = (props: { src: string }) => {
   return (
     <Box sx={{ p: 0 }}>
-      <Image src={props.src} width={80} alt="Piktogram" height={40} />
+      <Image
+        src={props.src}
+        alt="Description of the image"
+        width={80}
+        height={40}
+        style={{ maxWidth: "100%", height: "auto" }} // Use this to preserve aspect ratio
+      />
     </Box>
   );
 };

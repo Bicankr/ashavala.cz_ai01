@@ -78,7 +78,7 @@ export default function Carousel({ slides }: { slides: readonly HeroSlide[] }) {
                   fill
                   sizes="100vw"
                   draggable={false}
-                  loading={"lazy"}
+                  loading={index === 0 ? "eager" : "lazy"}
                   style={{ objectFit: "cover" }}
                 />
                 <Box

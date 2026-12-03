@@ -7,6 +7,7 @@ import Kontakt from "@/components/Kontakt";
 import Nastenka from "@/components/Nastenka";
 import ONas from "@/components/ONas";
 import Prihlaska from "@/components/Prihlaska";
+import PrihlaskaSkoleni from "@/components/PrihlaskaSkoleni";
 import Skupiny from "@/components/Skupiny";
 import Vozidla from "@/components/Vozidla";
 import { Stack } from "@mui/material";
@@ -42,6 +43,7 @@ async function Results(props: { img?: string }) {
       <Cenik />
       <Prihlaska />
       <Vozidla />
+      <PrihlaskaSkoleni />
       <FAQ />
       <Kontakt />
       <Footer />

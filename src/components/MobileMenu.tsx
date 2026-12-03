@@ -4,6 +4,7 @@ import {
   GroupsRounded,
   HelpOutlined,
   LocalPhoneOutlined,
+  SchoolOutlined,
   SellOutlined,
 } from "@mui/icons-material";
 import ArrowForwardRounded from "@mui/icons-material/ArrowForwardRounded";
@@ -26,6 +27,7 @@ const links = [
   { label: "Ceník", href: "#cenik", Icon: SellOutlined },
   { label: "Přihláška", href: "#prihlaska", Icon: AssignmentOutlined },
   { label: "Vozidla", href: "#vozidla", Icon: DirectionsCarOutlined },
+  { label: "Školení", href: "#prihlaskaskoleni", Icon: SchoolOutlined },
   { label: "Časté dotazy", href: "#castedotazy", Icon: HelpOutlined },
   { label: "Kontakt", href: "#kontakt", Icon: LocalPhoneOutlined },
 ];
