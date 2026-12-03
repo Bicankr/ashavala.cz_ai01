@@ -1,4 +1,5 @@
 "use client";
+import { Login } from "@mui/icons-material";
 import { Link } from "@mui/material";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
@@ -141,6 +142,10 @@ export default function AppAppBar() {
                 size="small"
                 variant="contained"
                 sx={{ textTransform: "none" }}
+                component={Link}
+                href="https://ashavala.cz:5000"
+                target="_blank"
+                startIcon={<Login />}
               >
                 Přihlášení
               </Button>

@@ -202,7 +202,7 @@ export default function PrihlaskaSkoleniClient(props: {
         <Box
           sx={{
             m: 0.5,
-            width: 150,
+
             borderRadius: 2,
             background: "linear-gradient(135deg, #406f9e 0%, #97aecc 100%)",
             color: "#fff",

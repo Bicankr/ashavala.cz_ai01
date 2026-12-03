@@ -43,16 +43,17 @@ export default async function PrihlaskaSkoleni() {
                   </Typography>
                 </Box>
               </Grid>
-              <Box sx={{ display: "flex" }}>
-                {rows.map((row, index) => (
+
+              {rows.map((row, index) => (
+                <Grid size={{ xs: 6, sm: 4, md: 3 }}>
                   <PrihlaskaSkoleniClient
                     key={index}
                     datum={row.datum}
                     mistokonani={row.mistokonani}
                     pocet={row.pocet}
                   />
-                ))}
-              </Box>
+                </Grid>
+              ))}
             </Grid>
           </Box>
         </Container>
