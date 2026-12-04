@@ -123,7 +123,7 @@ export function AutoForm<T extends z.ZodObject<any>>(props: AutoFormProps<T>) {
               return (
                 <FormField
                   key={String(name)}
-                  label={fieldSchema.meta().label!}
+                  label={fieldSchema.meta()?.label!}
                   name={name as Path<z.infer<T>>}
                   schema={fieldSchema as z.ZodType}
                   control={control}

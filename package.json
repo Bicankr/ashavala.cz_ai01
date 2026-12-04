@@ -17,7 +17,7 @@
     "@mui/lab": "9.0.0-beta.11",
     "@mui/material": "^9.6.0",
     "@mui/material-nextjs": "^9.6.0",
-    "@mui/x-date-pickers": "^9.18.0",
+    "@mui/x-date-pickers": "^9.19.0",
     "dayjs": "^1.11.23",
     "embla-carousel": "^8.6.0",
     "embla-carousel-autoplay": "^8.6.0",
@@ -44,7 +44,7 @@
     "eslint-config-next": "16.5.0",
     "typescript": "^7.0.2"
   },
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.26.0",
   "overrides": {
     "zod": "$zod"
   }

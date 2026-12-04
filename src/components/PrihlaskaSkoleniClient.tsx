@@ -1,8 +1,8 @@
 "use client";
 
-import { PotvrzeniPrihlasky } from "@/lib/mail";
-import { TSkupinyVycet } from "@/types/PlatbaType";
-import { IZadatel, TTypSluzby, zZadatel } from "@/types/ZadatelType";
+import { PrihlaskaSkoleniCreate } from "@/lib/actions";
+import { IZadatelPro, zZadatelPro } from "@/types/ZadatelProType";
+import { TTypSluzby } from "@/types/ZadatelType";
 import { CheckCircleOutlineOutlined, Close } from "@mui/icons-material";
 import {
   Alert,
@@ -12,6 +12,7 @@ import {
   DialogContent,
   DialogTitle,
   IconButton,
+  Stack,
   Table,
   TableBody,
   TableCell,
@@ -19,275 +20,224 @@ import {
   Typography,
 } from "@mui/material";
 import dayjs from "dayjs";
-import React, { useState } from "react";
+import { useState } from "react";
 import { toast } from "react-toastify";
-import { submitZadatel } from "../actions/ZadatelActions";
 import { AutoForm } from "./AutoForm";
 
 export default function PrihlaskaSkoleniClient(props: {
-  mistokonani: string;
+  misto: string;
   datum: Date;
   pocet: number;
+  id_skoleni: number;
 }) {
-  const defaultValuesTest: IZadatel = {
+  const defaultValuesTest: IZadatelPro = {
     jmeno: "Franta",
-    prijmeni: "Vopršálek",
+    prijmeni: "Křížek",
+    ec: "",
     email: "pavel.zednik@gmail.com",
-    telefon: "732156547",
-    skupinyzadane: ["B+E"],
-    skupinyvlastnene: ["B"],
-    datumnarozeni: dayjs().format("2000-10-10"),
-    mistonarozeni: "Olomouc",
-    rodnecislo: "1234567890",
-    ulice: "Kozí",
-    obec: "Olomouc",
-    smerovacicislo: "77900",
-    obecniuradrp: "Olomouc",
-    statniobcanstvi: "CR",
-    dokladtotoznosti: "123456789",
-  } as IZadatel;
+    id_skoleni: 0,
+    obec1: "Bystrice",
+    obec2: "",
+    povereny_ou: "",
+    rp: "",
+    skupiny: "C+E",
+    telefon: "",
+  } as IZadatelPro;
+
   const [open, setOpen] = useState(false);
   const [defaultValues, setDefaultValues] = useState(defaultValuesTest);
 
-  const [value, setValue] = React.useState("vycvik" as TTypSluzby);
-  const [skupinyVlastnene, setSkupinyVlastnene] = useState(
-    defaultValues.skupinyvlastnene as TSkupinyVycet[],
-  );
-  const [skupinyZadane, setSkupinyZadane] = useState(
-    defaultValues.skupinyzadane as TSkupinyVycet[],
-  );
+  const value = "vycvik" as TTypSluzby;
   const [openVycvik, setOpenVycvik] = useState(false);
-  const [res, setRes] = useState({} as IZadatel);
-  const [typSluzby, setTypSluzby] = useState("vycvik" as TTypSluzby);
+  const [res, setRes] = useState({} as IZadatelPro);
 
-  const callBack = (
-    pSkupinyVlastnene: TSkupinyVycet[],
-    pSkupinyZadane: TSkupinyVycet[],
-  ) => {
-    setSkupinyVlastnene(pSkupinyVlastnene);
-    setSkupinyZadane(pSkupinyZadane);
-  };
-  const handleSubmit = async (data: any) => {
-    const newData = structuredClone(data) as IZadatel;
-    newData.skupinyzadane = skupinyZadane as TSkupinyVycet[];
-    newData.skupinyvlastnene = skupinyVlastnene as TSkupinyVycet[];
-    newData.typsluzby = typSluzby;
-    const res = await submitZadatel(newData);
-    if (res.success) {
-      PotvrzeniPrihlasky(newData);
-      setRes(res.data as IZadatel);
+  const handleSubmit = async (data: IZadatelPro) => {
+    try {
+      const result = await PrihlaskaSkoleniCreate({
+        ...data,
+        id_skoleni: props.id_skoleni,
+      });
+      if (!result.success) {
+        toast.error(result.error);
+        return;
+      }
+
+      setRes(data);
+      setOpen(false);
       setOpenVycvik(true);
-      setDefaultValues({} as IZadatel);
-      setSkupinyVlastnene([]);
-      setSkupinyZadane([]);
-    } else {
-      toast.error(res.error);
+      setDefaultValues({} as IZadatelPro);
+    } catch {
+      toast.error("Přihlášku se nepodařilo odeslat.");
     }
   };
 
-  const Vycvik = () => {
-    return (
-      <>
-        <Dialog
-          open={openVycvik}
-          onClose={() => {
-            setOpenVycvik(false);
-          }}
-          onClick={() => setOpenVycvik(false)}
+  return (
+    <Box sx={{ width: "100%" }}>
+      <Dialog
+        open={openVycvik}
+        onClose={() => {
+          setOpenVycvik(false);
+        }}
+        onClick={() => setOpenVycvik(false)}
+      >
+        <DialogContent>
+          <DialogTitle sx={{ position: "relative", pr: 6 }}>
+            Přihláška přijata
+            <IconButton
+              aria-label="Zavřít dialog"
+              onClick={() => setOpenVycvik(false)}
+              sx={{
+                position: "absolute",
+                right: 8,
+                top: 8,
+                color: "text.secondary",
+              }}
+            >
+              <Close />
+            </IconButton>
+          </DialogTitle>
+          <>
+            <Alert
+              icon={<CheckCircleOutlineOutlined fontSize="inherit" />}
+              severity="success"
+            >
+              Přihláška na školení byla uložena.
+            </Alert>
+            <br />
+            <Table size="small">
+              <TableBody>
+                <TableRow>
+                  <TableCell>Jméno</TableCell>
+                  <TableCell>{res.jmeno}</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>Příjmení</TableCell>
+                  <TableCell>{res.prijmeni}</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>E-mail</TableCell>
+                  <TableCell>{res.email}</TableCell>
+                </TableRow>
+                <TableRow>
+                  <TableCell>Telefon</TableCell>
+                  <TableCell>{res.telefon}</TableCell>
+                </TableRow>
+                {value !== "kondicnijizdy" ? (
+                  <>
+                    <TableRow>
+                      <TableCell>Datum narození</TableCell>
+                      <TableCell>
+                        {dayjs(res.narozeni).format("DD.MM.YYYY")}
+                      </TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>Ulice</TableCell>
+                      <TableCell>{res.ulice}</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>Obec</TableCell>
+                      <TableCell>{res.obec1}</TableCell>
+                    </TableRow>
+                    <TableRow>
+                      <TableCell>Obec s r.p.</TableCell>
+                      <TableCell>{res.povereny_ou}</TableCell>
+                    </TableRow>
+                  </>
+                ) : null}
+              </TableBody>
+            </Table>
+          </>
+        </DialogContent>
+      </Dialog>
+      <Box
+        sx={{
+          m: 0.5,
+          borderRadius: 2,
+          background: "linear-gradient(135deg, #406f9e 0%, #97aecc 100%)",
+          color: "#fff",
+          p: 1,
+          display: "grid",
+        }}
+      >
+        <Stack direction={"row"}>
+          <Typography>{dayjs(props.datum).format("D.MM.YYYY")}</Typography>
+        </Stack>
+        <Typography sx={{ fontSize: 12, fontStyle: "italic" }}>
+          {props.misto}
+        </Typography>
+
+        <Stack direction={"row"}>
+          <Typography sx={{ color: "darkgray" }}>Volných míst</Typography>
+
+          <Typography sx={{ ml: 1, color: "white", fontWeight: "bold" }}>
+            {props.pocet}
+          </Typography>
+        </Stack>
+
+        <Button
+          onClick={() => setOpen(true)}
+          sx={{ textTransform: "none", m: 0.5 }}
+          color="primary"
+          variant="contained"
+          disabled={!(props.pocet > 0)}
         >
-          <DialogContent>
-            <DialogTitle sx={{ position: "relative", pr: 6 }}>
-              Přihláška přijata
-              <IconButton
-                aria-label="Zavřít dialog"
-                onClick={() => setOpenVycvik(false)}
-                sx={{
-                  position: "absolute",
-                  right: 8,
-                  top: 8,
-                  color: "text.secondary",
-                }}
-              >
-                <Close />
-              </IconButton>
-            </DialogTitle>
-            <>
-              <Alert
-                icon={<CheckCircleOutlineOutlined fontSize="inherit" />}
-                severity="success"
-              >
-                Děkujeme za přihlášku. Na adresu {res.email} bylo zasláno
-                potvrzení přijetí přihlášky na{" "}
-                {value === "vycvik"
-                  ? "výcvik"
-                  : value === "kondicnijizdy"
-                    ? "kondiční jízdy"
-                    : value === "prezkouseni"
-                      ? "přezkoušení"
-                      : "školení začínajících řidičů"}{" "}
-                pro skupin
-                {skupinyZadane.length > 1 ? "y" : "u"}{" "}
-                {res.skupinyzadane?.join(", ")}.
-              </Alert>
-              <br />
-              <Table size="small">
-                <TableBody>
-                  <TableRow>
-                    <TableCell>Jméno</TableCell>
-                    <TableCell>{res.jmeno}</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>Příjmení</TableCell>
-                    <TableCell>{res.prijmeni}</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>E-mail</TableCell>
-                    <TableCell>{res.email}</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>Telefon</TableCell>
-                    <TableCell>{res.telefon}</TableCell>
-                  </TableRow>
-                  {value !== "kondicnijizdy" ? (
-                    <>
-                      <TableRow>
-                        <TableCell>Datum narození</TableCell>
-                        <TableCell>
-                          {dayjs(res.datumnarozeni).format("DD.MM.YYYY")}
-                        </TableCell>
-                      </TableRow>
-                      <TableRow>
-                        <TableCell>Místo narození</TableCell>
-                        <TableCell>{res.mistonarozeni}</TableCell>
-                      </TableRow>
-                      <TableRow>
-                        <TableCell>Rodné číslo</TableCell>
-                        <TableCell>{res.rodnecislo}</TableCell>
-                      </TableRow>
-                      <TableRow>
-                        <TableCell>Ulice</TableCell>
-                        <TableCell>{res.ulice}</TableCell>
-                      </TableRow>
-                      <TableRow>
-                        <TableCell>Obec</TableCell>
-                        <TableCell>{res.obec}</TableCell>
-                      </TableRow>
-                      <TableRow>
-                        <TableCell>Směrovací číslo</TableCell>
-                        <TableCell>{res.smerovacicislo}</TableCell>
-                      </TableRow>
-                      <TableRow>
-                        <TableCell>Obec s r.p.</TableCell>
-                        <TableCell>{res.obecniuradrp}</TableCell>
-                      </TableRow>
-                      <TableRow>
-                        <TableCell>Směrovací číslo</TableCell>
-                        <TableCell>{res.smerovacicislo}</TableCell>
-                      </TableRow>
-                      <TableRow>
-                        <TableCell>Státní občanství</TableCell>
-                        <TableCell>{res.statniobcanstvi}</TableCell>
-                      </TableRow>
-                      <TableRow>
-                        <TableCell>Doklad totožnosti</TableCell>
-                        <TableCell>{res.dokladtotoznosti}</TableCell>
-                      </TableRow>
-                    </>
-                  ) : null}
-                </TableBody>
-              </Table>
-            </>
-          </DialogContent>
-        </Dialog>
+          Přihlásit se
+        </Button>
+      </Box>
+      <Dialog
+        open={open}
+        onClose={() => {
+          setOpen(false);
+        }}
+      >
         <Box
           sx={{
-            m: 0.5,
-
-            borderRadius: 2,
-            background: "linear-gradient(135deg, #406f9e 0%, #97aecc 100%)",
-            color: "#fff",
-            p: 1,
+            width: "100%",
           }}
         >
-          <Typography>{dayjs(props.datum).format("D.MM.YYYY")}</Typography>
-          <Typography>{props.mistokonani}</Typography>
-          <Typography>{props.pocet}</Typography>
-          <Button
-            onClick={() => setOpen(true)}
-            sx={{ textTransform: "none", m: 0.5 }}
-            color="primary"
-            variant="contained"
-          >
-            Přihlásit se
-          </Button>
-        </Box>
-        <Dialog
-          open={open}
-          onClose={() => {
-            setOpen(false);
-          }}
-        >
-          <Box
+          <Typography
+            variant="h6"
             sx={{
-              width: "100%",
+              mx: "auto",
+              maxWidth: "400px",
+              mt: 2,
+              textAlign: "center",
             }}
           >
-            <Typography
-              variant="h6"
-              sx={{
-                mx: "auto",
-                maxWidth: "400px",
-                mt: 2,
-                textAlign: "center",
-              }}
-            >
-              Vaše údaje
-            </Typography>
+            Vaše údaje
+          </Typography>
 
-            <Box
-              sx={{
-                mx: "auto",
-                maxWidth: "400px",
-                mt: 1,
-                backgroundColor: "white",
-                background: "linear-gradient(135deg, #f3f7fa 0%, #c6cfdb 100%)",
-                p: 1,
-              }}
-            >
-              <AutoForm
-                schema={zZadatel}
-                zobrazitPole={[
-                  "jmeno",
-                  "prijmeni",
-                  "datumnarozeni",
-                  "ulice",
-                  "obec",
-                  "smerovacicislo",
-                  "obecniuradrp",
-                  "telefon",
-                  "email",
-                ]}
-                onSubmit={handleSubmit}
-                defaultValues={defaultValues}
-                submitText="Odeslat přihlášku"
-                visibleTags={["vycvik"]}
-              />
-            </Box>
+          <Box
+            sx={{
+              mx: "auto",
+              maxWidth: "400px",
+              mt: 1,
+              backgroundColor: "white",
+              background: "linear-gradient(135deg, #f3f7fa 0%, #c6cfdb 100%)",
+              p: 1,
+            }}
+          >
+            <AutoForm
+              schema={zZadatelPro}
+              zobrazitPole={[
+                "jmeno",
+                "prijmeni",
+                "narozeni",
+                "ulice",
+                "obec1",
+                "skupiny",
+                "rp",
+                "telefon",
+                "email",
+              ]}
+              onSubmit={handleSubmit}
+              defaultValues={defaultValues}
+              submitText="Odeslat přihlášku"
+              visibleTags={["vycvik"]}
+            />
           </Box>
-        </Dialog>
-      </>
-    );
-  };
-
-  const handleChange = (event: React.SyntheticEvent, newValue: TTypSluzby) => {
-    setValue(newValue);
-  };
-
-  return (
-    <>
-      <Box sx={{ width: "100%" }}>
-        <Vycvik />
-      </Box>
-    </>
+        </Box>
+      </Dialog>
+    </Box>
   );
 }
