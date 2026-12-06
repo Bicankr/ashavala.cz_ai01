@@ -1,6 +1,6 @@
 import { TSkupinaVlastnosti } from "@/types/Skupiny";
 
-export const skupiny: TSkupinaVlastnosti[] = [
+export const skupinyKomplet: TSkupinaVlastnosti[] = [
   {
     nazev: "AM",
     zakladniskupina: true,
@@ -172,4 +172,4 @@ export const skupiny: TSkupinaVlastnosti[] = [
   },
 ];
 
-export default skupiny;
+export default skupinyKomplet;

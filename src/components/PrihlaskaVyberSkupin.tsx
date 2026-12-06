@@ -1,5 +1,5 @@
 "use client";
-import { skupinyKomplet } from "@/app/lib/skupiny";
+import { skupinyKomplet } from "@/lib/skupiny";
 import { TSkupinyVycet } from "@/types/PlatbaType";
 import { TSkupinaVlastnosti } from "@/types/Skupiny";
 import { IZadatel } from "@/types/ZadatelType";

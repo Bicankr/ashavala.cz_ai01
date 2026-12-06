@@ -1,4 +1,4 @@
-import { zObjectId } from "@/app/lib/types";
+import { zObjectId } from "@/lib/types";
 import z from "zod";
 import { zSkupinyVycet } from "./PlatbaType";
 

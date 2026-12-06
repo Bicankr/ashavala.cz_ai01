@@ -121,7 +121,7 @@ export const PotvrzeniPrihlasky = async (
     } else {
       const zahajeniKurzu = (await ZahajeniKurzu.findOne({
         skupina: zadatel?.skupiny?.[0] as TSkupinyVycet,
-      })) as IZahajeniKurzu;
+      } as Record<string, unknown>)) as IZahajeniKurzu;
       html = zahajeniKurzu?.odpovedHtml ?? "";
     }
   } else if (zadatel.typsluzby === "prezkouseni") {

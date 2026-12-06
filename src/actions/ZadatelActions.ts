@@ -55,7 +55,9 @@ export const submitZadatel = async (
   try {
     await dbConnect();
 
-    const res = await Zadatel.create(newDoc);
+    const res = await Zadatel.create(
+      newDoc as unknown as Parameters<typeof Zadatel.create>[0],
+    );
     const data = serializeJSON(res);
     logger.info(res);
     return {
