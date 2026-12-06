@@ -1,161 +1,110 @@
-import { IZadatel } from "@/types/Zadatel";
+import { zSkupinyVycet } from "@/types/PlatbaType";
+import { IPoznamka, IZadatel, TPlatba } from "@/types/ZadatelType";
 import mongoose, { Model, PaginateModel, Schema, Types } from "mongoose";
 import paginate from "mongoose-paginate-v2";
-import { TCollection } from "./Types";
 
-export const RolesDefinition = [
-  "Admin",
-  "Editor",
-  "Žadatel",
-  "Učitel",
-  "Superuživatel",
-] as const;
-
-export type TRole = (typeof RolesDefinition)[number];
-export interface IPoznamka {
-  _id: Types.ObjectId;
-  datum: Date;
-  text: string;
-}
-export interface ISkupiny {
-  [keys: string]: boolean;
-}
-
-export interface IPlatba {
-  id?: string;
-  castka?: number;
-  datum?: Date;
-  zpusobplatby?: "Hotově" | "Převodem";
-  bankovniucet?: string;
-}
-export type TZpusobPlatby = "Hotově" | "Převodem";
-export interface IPlatbaP {
-  _id: Types.ObjectId;
-  castka?: number;
-  datum?: Date;
-  zpusobplatby?: TZpusobPlatby;
-  bankovniucet?: string;
-}
-
-export interface IMail {
-  id?: string;
-  casodeslani: Date;
-  subject?: string;
-  text: string;
-}
-
-export const platbaPSchema = new Schema<IPlatbaP>({
+export const platbaSchema = new Schema<TPlatba & mongoose.Document>({
   castka: Number,
   datum: Date,
   zpusobplatby: String,
   bankovniucet: String,
 });
 
-export const poznamkaSchema = new Schema<IPoznamka>({
+export const poznamkaSchema = new Schema<IPoznamka & mongoose.Document>({
   datum: Date,
   text: String,
 });
 
-export const ZadatelSchema = new Schema<IZadatel>(
-  {
-    _kurz: { type: Schema.Types.ObjectId, ref: "Kurz" },
-    _evidencnikniha: { type: Schema.Types.ObjectId, ref: "EvidencniKniha" },
-    platby: [Object],
-    platbyP: [platbaPSchema],
-    poznamky: [poznamkaSchema],
-    vlastnimro: Boolean,
-    email: String,
-    vlastneneSkupiny: Object,
-    zadaneSkupiny: Object,
-    cislorp: String,
-    jmeno: String,
-    prijmeni: String,
-    titul: String,
-    datumnarozeni: String,
-    mistonarozeni: String,
-    rodnecislo: String,
-    statniobcanstvi: String,
-    dokladtotoznosti: String,
-    telefon: String,
-    ulice: String,
-    obec: String,
-    okres: String,
-    smerovacicislo: String,
-    obecniuradrp: String,
-    datumzahajeni: Date,
-    // PrihlaskaFormPrint: Object,
-    typsluzby: String,
-    skupina: String,
-    skupiny: [String],
-    nkuucast: Boolean,
-    datumpodanizadosti: Date,
-    datumukonceni: Date,
-    portal: Boolean,
-    vycvikok: Boolean,
-    poznamka: String,
-    vlozeno: Date,
-    mails: [Object],
-    typvycviku: String,
-    // zkousky: [Object],
-    skolne: Number,
-    kurz: String,
-    terminprvnizkousky: Date,
-    etestykomplet: Boolean,
-    jizdykomplet: Boolean,
-    skupinykomplet: Object,
-    knihajizd: Object,
-    uportal: Object,
-    prihlaskydetail: Object,
-    prihlaskaskupiny: Object,
-    konecnyterminzkousek: Object,
-    // rok: Number,
-    autoskoly_id: Schema.Types.ObjectId,
-    config: Object,
-    zadatel: Boolean,
-    admin: Boolean,
-    // sms: Object,
-    searchText: { type: String, index: true },
-    maxpocetjizdtydne: Number,
-    // knihaJizdPrvniJizda: Date,
-    // knihaJizdPosledniJizda: Date,
-    // knihaJizdPocetJizdCelkem: Number,
-    // knihaJizdPocetJizdTrenazer: Number,
-    // knihaJizdPocetJizdVozidlo: Number,
-    ukoncenyzadatel: Boolean,
-    evidencnicislo: Number,
-    autoskolaNazev: String,
-    kurzNazev: String,
-    // component: String,
-    archiv: { type: Boolean, default: false, required: true },
-    kos: { type: Boolean, default: false, required: true },
-    heslo: String,
-    passwordHash: String,
-    // skupinyzadane: [String],
-    // skupinyvlastnene: [String],
+export const ZadatelSchema = new Schema<IZadatel>({
+  _id: {
+    type: mongoose.Schema.Types.ObjectId,
+    default: () => new mongoose.Types.ObjectId(),
   },
-  {
-    collation: { locale: "cs" },
-    collection: "prihlasky" as TCollection,
+  _kurz: { type: Types.ObjectId, ref: "Kurz" },
+  _evidencnikniha: { type: Types.ObjectId, ref: "EvidencniKniha" },
+  // poznamky: [poznamkaSchema],
+  platbyP: [platbaSchema],
+  vlastnimro: Boolean,
+  email: String,
+  vlastneneSkupiny: Array,
+  zadaneSkupiny: Object,
+  skupinyzadane: {
+    type: [String],
+    enum: zSkupinyVycet.options,
+    default: [],
   },
-);
-
-ZadatelSchema.set("toObject", { virtuals: true });
-ZadatelSchema.set("toJSON", { virtuals: true });
-
-ZadatelSchema.virtual("vir").get(function () {
-  return this.jmeno;
+  skupinyvlastnene: {
+    type: [String],
+    enum: zSkupinyVycet.options,
+    default: [],
+  },
+  cislorp: String,
+  jmeno: String,
+  prijmeni: String,
+  titul: String,
+  datumnarozeni: String,
+  mistonarozeni: String,
+  rodnecislo: String,
+  statniobcanstvi: String,
+  dokladtotoznosti: String,
+  telefon: String,
+  ulice: String,
+  obec: String,
+  okres: String,
+  smerovacicislo: String,
+  obecniuradrp: String,
+  datumzahajeni: Date,
+  typsluzby: String,
+  skupina: String,
+  skupiny: [String],
+  nkuucast: Boolean,
+  datumpodanizadosti: Date,
+  datumukonceni: Date,
+  portal: Boolean,
+  vycvikok: Boolean,
+  poznamka: String,
+  vlozeno: Date,
+  mails: [Object],
+  typvycviku: String,
+  // zkousky: [Object],
+  skolne: Number,
+  kurz: String,
+  // terminprvnizkousky: Date,
+  etestykomplet: Boolean,
+  jizdykomplet: Boolean,
+  skupinykomplet: Object,
+  knihajizd: Object,
+  uportal: Object,
+  prihlaskydetail: Object,
+  prihlaskaskupiny: Object,
+  konecnyterminzkousek: Object,
+  autoskoly_id: Schema.Types.ObjectId,
+  config: Object,
+  zadatel: Boolean,
+  admin: Boolean,
+  searchText: { type: String, index: true },
+  maxpocetjizdtydne: Number,
+  ukoncenyzadatel: Boolean,
+  autoskolaNazev: String,
+  kurzNazev: String,
+  archiv: { type: Boolean, default: false },
+  kos: { type: Boolean, default: false },
+  heslo: String,
+  passwordHash: String,
 });
 
 ZadatelSchema.plugin(paginate);
 
-export const ZadatelPagi: PaginateModel<IZadatel> =
-  (mongoose.models?.ZadatelPagi as PaginateModel<IZadatel>) ||
-  mongoose.model<IZadatel, PaginateModel<IZadatel>>(
+type T = IZadatel;
+
+export const ZadatelPagi: PaginateModel<T> =
+  (mongoose.models?.ZadatelPagi as PaginateModel<T>) ||
+  mongoose.model<T, PaginateModel<T>>(
     "ZadatelPagi",
     ZadatelSchema,
     "prihlasky",
   );
 
-export const Zadatel: Model<IZadatel> =
-  (mongoose.models?.Zadatel as Model<IZadatel>) ||
+export const Zadatel: Model<T> =
+  (mongoose.models?.Zadatel as Model<T>) ||
   mongoose.model<IZadatel>("Zadatel", ZadatelSchema, "prihlasky");
