@@ -83,33 +83,6 @@ export const ZkouskaSchema = new Schema<IZkouska>({
   mailHistory: [MailHistoryItemSchema],
 });
 
-ZkouskaSchema.post("save", async function () {
-  // for (const polozkaZkousky of this?.polozkyZkousky || []) {
-  //   const zadatel = (await Zadatel.findOne({
-  //     _id: polozkaZkousky._prihlaska,
-  //   })) as IZadatel;
-  //   if (zadatel) {
-  //     if (polozkaZkousky.etesty) zadatel.etestykomplet = true;
-  //     // if (polozkaZkousky?.nku !== undefined)
-  //     //   zadatel.nku = Boolean(polozkaZkousky.nku);
-  //     // if (polozkaZkousky?.nkuucast) zadatel.nkuucast = true;
-  //     // for (let i = 0; i < polozkaZkousky.jizdy.length; ++i) {
-  //     //   if (polozkaZkousky.jizdy[i] !== null)
-  //     //     zadatel.jizdy[i] = polozkaZkousky.jizdy[i];
-  //     // }
-  //     // let archiv =
-  //     //   zadatel?.jizdy?.length > 0 ? zadatel.jizdy.every(Boolean) : false;
-  //     // if (zadatel?.nkuucast && !zadatel?.nku) archiv = false;
-  //     // zadatel.archiv = archiv;
-  //     try {
-  //       await zadatel.save();
-  //     } catch (error) {
-  //       console.error((error as Error).message);
-  //     }
-  //   }
-  // }
-});
-
 ZkouskaSchema.plugin(paginate);
 
 type T = IZkouska;
