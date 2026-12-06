@@ -49,7 +49,7 @@ export default async function PrihlaskaSkoleni() {
                 "SELECT COUNT(*) AS pocet FROM `wp_ah_skoleni_pol` WHERE `id_skoleni` = ?",
                 [row.id],
               );
-              const pocet = Number(res[0]?.pocet ?? 0);
+              const pocet = 30 - Number(res[0]?.pocet ?? 0);
 
               if (pocet <= 0) {
                 return null;
