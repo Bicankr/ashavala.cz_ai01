@@ -49,6 +49,11 @@ export default async function PrihlaskaSkoleni() {
                 "SELECT COUNT(*) AS pocet FROM `wp_ah_skoleni_pol` WHERE `id_skoleni` = ?",
                 [row.id],
               );
+              const pocet = Number(res[0]?.pocet ?? 0);
+
+              if (pocet <= 0) {
+                return null;
+              }
 
               return (
                 <Grid
@@ -56,9 +61,9 @@ export default async function PrihlaskaSkoleni() {
                   size={{ xs: 6, sm: 4, md: 3 }}
                 >
                   <PrihlaskaSkoleniClient
-                    datum={row.datum}
                     misto={row.misto}
-                    pocet={res[0].pocet ?? 0}
+                    datum={row.datum}
+                    pocet={pocet}
                     id_skoleni={row.id}
                   />
                 </Grid>

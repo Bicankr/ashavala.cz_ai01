@@ -31,7 +31,7 @@ export async function PrihlaskaSkoleniCreate(input: IZadatelPro) {
   const data = parsed.data;
   try {
     await db.execute(
-      "INSERT INTO wp_ah_skoleni_pol (prijmeni, jmeno, narozeni, ulice, obec1, rp, telefon, email, id_skoleni) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      "INSERT INTO wp_ah_skoleni_pol (prijmeni, jmeno, narozeni, ulice, obec1, rp, telefon, email, id_skoleni, skupiny, povereny_ou) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
       [
         data.prijmeni,
         data.jmeno,
@@ -43,6 +43,7 @@ export async function PrihlaskaSkoleniCreate(input: IZadatelPro) {
         data.email,
         data.id_skoleni ?? null,
         data.skupinyskoleni ?? [],
+        data.povereny_ou ?? "",
       ],
     );
     return { success: true } as const;

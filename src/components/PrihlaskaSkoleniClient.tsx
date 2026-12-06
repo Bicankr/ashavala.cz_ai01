@@ -166,10 +166,22 @@ export default function PrihlaskaSkoleniClient(props: {
           {props.misto}
         </Typography>
 
-        <Stack direction={"row"}>
+        <Stack direction={"row"} sx={{ alignItems: "center" }}>
           <Typography sx={{ color: "darkgray" }}>Volných míst</Typography>
 
-          <Typography sx={{ ml: 1, color: "white", fontWeight: "bold" }}>
+          <Typography
+            sx={{
+              ml: 1,
+              px: 1,
+              py: 0.15,
+              borderRadius: 1,
+              bgcolor: "#dbeafe",
+              color: "#1e3a5f",
+              fontWeight: "bold",
+              minWidth: 28,
+              textAlign: "center",
+            }}
+          >
             {props.pocet}
           </Typography>
         </Stack>

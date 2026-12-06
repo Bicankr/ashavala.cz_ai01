@@ -2,6 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
+  Box,
   Button,
   Checkbox,
   FormControlLabel,
@@ -57,7 +58,6 @@ export function AutoForm<T extends z.ZodObject<any>>(props: AutoFormProps<T>) {
     const fields: FieldMetadata[] = Object.keys(shape).map((key) => {
       const fieldSchema = shape[key];
 
-      // Načtení metadat (zod3.23+ podporuje .description nebo .meta)
       const meta = fieldSchema.meta() || {};
 
       return {
@@ -89,7 +89,7 @@ export function AutoForm<T extends z.ZodObject<any>>(props: AutoFormProps<T>) {
     setValues,
     watch,
   } = useForm<FormData>({
-    mode: "onChange",
+    mode: "onTouched",
     resolver: zodResolver(props.schema) as unknown as Resolver<FormData>,
     defaultValues: props.defaultValues as any,
   });
@@ -105,7 +105,6 @@ export function AutoForm<T extends z.ZodObject<any>>(props: AutoFormProps<T>) {
 
   return (
     <>
-      {/* <pre>{JSON.stringify(values, null, 2)}</pre> */}
       <DateProvider>
         <form
           onSubmit={handleSubmit(props.onSubmit, onInvalid)}
@@ -133,7 +132,6 @@ export function AutoForm<T extends z.ZodObject<any>>(props: AutoFormProps<T>) {
                 />
               );
             })}
-
             <Button
               disabled={!isValid || isSubmitting}
               type="submit"
@@ -143,6 +141,27 @@ export function AutoForm<T extends z.ZodObject<any>>(props: AutoFormProps<T>) {
             >
               {props.submitText}
             </Button>
+            //zobraz data formulare pro debug
+            <Box sx={{ mt: 2 }}>
+              <Typography variant="subtitle2">Aktuální hodnoty:</Typography>
+              <pre>{JSON.stringify(getValues(), null, 2)}</pre>
+            </Box>
+          </Stack>
+          <Stack sx={{ mt: 1 }}>
+            {/* {Object.keys(errors).length > 0 && (
+              <Box sx={{ color: "red", mt: 1 }}>
+                <Typography variant="subtitle2">
+                  Prosím opravte následující chyby:
+                </Typography>
+                <ul>
+                  {Object.entries(errors).map(([fieldName, error]) => (
+                    <li key={fieldName}>
+                      {fieldName}: {String(error?.message ?? "Neznámá chyba")}
+                    </li>
+                  ))}
+                </ul>
+              </Box>
+            )} */}
           </Stack>
         </form>
       </DateProvider>
@@ -169,7 +188,6 @@ function FormField({
   setValues,
 }: FormFieldProps) {
   let unwrappedSchema = schema;
-
   if (name === "ulice") {
     let inputType = "text";
     return (
@@ -177,11 +195,13 @@ function FormField({
         <NaseptavacObceRuian
           callBack={(data: TAddressDetail) => {
             setValues({ obec: data.obec });
+            setValues({ obec1: data.obec });
             setValues({
               ulice: `${data.ulice ? data.ulice : ""} ${data.cisloDomovni}`,
             });
             setValues({ smerovacicislo: data.psc });
             setValues({ obecniuradrp: data.orp });
+            setValues({ povereny_ou: data.orp });
           }}
         />
         <Controller
