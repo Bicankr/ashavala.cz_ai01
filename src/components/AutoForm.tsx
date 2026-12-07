@@ -2,7 +2,6 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
-  Box,
   Button,
   Checkbox,
   FormControlLabel,
@@ -141,11 +140,11 @@ export function AutoForm<T extends z.ZodObject<any>>(props: AutoFormProps<T>) {
             >
               {props.submitText}
             </Button>
-            //zobraz data formulare pro debug
+            {/* //zobraz data formulare pro debug
             <Box sx={{ mt: 2 }}>
               <Typography variant="subtitle2">Aktuální hodnoty:</Typography>
               <pre>{JSON.stringify(getValues(), null, 2)}</pre>
-            </Box>
+            </Box> */}
           </Stack>
           <Stack sx={{ mt: 1 }}>
             {/* {Object.keys(errors).length > 0 && (

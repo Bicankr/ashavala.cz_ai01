@@ -36,7 +36,7 @@ export default function PrihlaskaSkoleniClient(props: {
     ec: "",
     email: "pavel.zednik@gmail.com",
     id_skoleni: 0,
-    obec1: "Bystrice",
+    obec: "Bystrice",
     obec2: "",
     povereny_ou: "",
     rp: "",
@@ -136,7 +136,7 @@ export default function PrihlaskaSkoleniClient(props: {
                     </TableRow>
                     <TableRow>
                       <TableCell>Obec</TableCell>
-                      <TableCell>{res.obec1}</TableCell>
+                      <TableCell>{res.obec}</TableCell>
                     </TableRow>
                     <TableRow>
                       <TableCell>Obec s r.p.</TableCell>
@@ -236,7 +236,7 @@ export default function PrihlaskaSkoleniClient(props: {
                 "prijmeni",
                 "narozeni",
                 "ulice",
-                "obec1",
+                "obec",
                 "skupiny",
                 "rp",
                 "telefon",

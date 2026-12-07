@@ -40,7 +40,7 @@ export async function PrihlaskaSkoleniCreate(input: IZadatelPro) {
         data.jmeno,
         data.narozeni,
         data.ulice,
-        data.obec1,
+        data.obec,
         data.rp ?? "",
         data.telefon,
         data.email,

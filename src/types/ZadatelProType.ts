@@ -18,7 +18,7 @@ export const zZadatelPro = z.object({
     .string()
     .min(2, "Zadejte minimálně 2 znaky")
     .meta({ label: "Ulice" }),
-  obec1: z.string().min(2, "Zadejte minimálně 2 znaky").meta({ label: "Obec" }),
+  obec: z.string().min(2, "Zadejte minimálně 2 znaky").meta({ label: "Obec" }),
   obec2: z
     .string()
     .min(2, "Zadejte minimálně 2 znaky")
