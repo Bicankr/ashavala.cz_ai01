@@ -34,7 +34,7 @@ export async function PrihlaskaSkoleniCreate(input: IZadatelPro) {
   const data = parsed.data;
   try {
     await db.execute(
-      "INSERT INTO wp_ah_prihlaska_skoleni_pol (prijmeni, jmeno, narozeni, ulice, obec, rp, telefon, email, id_skoleni, skupiny, ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      "INSERT INTO wp_ah_prihlaska_skoleni_pol (prijmeni, jmeno, narozeni, ulice, obec, rp, telefon, email, id_skoleni, skupiny) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
       [
         data.prijmeni,
         data.jmeno,
