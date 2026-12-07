@@ -17,6 +17,8 @@ export default async function Nastenka() {
           sx={{
             display: "flex",
             flexWrap: "wrap",
+            justifyContent: "center",
+            alignItems: "stretch",
             gap: 2,
             position: "relative",
             overflow: "hidden",
