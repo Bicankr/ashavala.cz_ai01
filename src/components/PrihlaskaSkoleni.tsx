@@ -4,8 +4,6 @@ import type { RowDataPacket } from "mysql2";
 import PrihlaskaSkoleniClient from "./PrihlaskaSkoleniClient";
 
 export default async function PrihlaskaSkoleni() {
-  "use cache";
-
   const [rows] = await db.execute<RowDataPacket[]>(
     "SELECT * FROM `wp_ah_skoleni` WHERE `datum` > CURDATE() and zobrazit = 1 order by datum desc",
   );
