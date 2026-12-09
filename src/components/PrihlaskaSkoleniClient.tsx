@@ -31,16 +31,16 @@ export default function PrihlaskaSkoleniClient(props: {
   id_skoleni: number;
 }) {
   const defaultValuesTest: IZadatelPro = {
-    jmeno: "Franta",
-    prijmeni: "Křížek",
+    jmeno: "",
+    prijmeni: "",
     ec: "",
-    email: "pavel.zednik@gmail.com",
+    email: "",
     id_skoleni: 0,
-    obec: "Bystrice",
+    obec: "",
     obec2: "",
     povereny_ou: "",
     rp: "",
-    skupiny: "C+E",
+    skupiny: "",
     telefon: "",
   } as IZadatelPro;
 
