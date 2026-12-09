@@ -4,8 +4,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Button,
   Checkbox,
+  FormControl,
   FormControlLabel,
   FormHelperText,
+  InputLabel,
+  ListItemText,
+  MenuItem,
+  Select,
   Stack,
   TextField,
   Typography,
@@ -140,6 +145,7 @@ export function AutoForm<T extends z.ZodObject<any>>(props: AutoFormProps<T>) {
             >
               {props.submitText}
             </Button>
+            {/* <pre>{JSON.stringify(watch(), null, 2)}</pre> */}
             {/* //zobraz data formulare pro debug
             <Box sx={{ mt: 2 }}>
               <Typography variant="subtitle2">Aktuální hodnoty:</Typography>
@@ -230,6 +236,66 @@ function FormField({
     );
   }
 
+  if (name === "skupiny") {
+    return (
+      <Controller
+        name={name}
+        control={control}
+        rules={{ required: "Vyber město." }}
+        render={({ field, fieldState: { error } }) => {
+          const selectedCities =
+            typeof field.value === "string"
+              ? field.value
+                  .split(",")
+                  .map((city) => city.trim())
+                  .filter(Boolean)
+              : Array.isArray(field.value)
+                ? field.value
+                : [];
+
+          return (
+            <FormControl fullWidth size="small" error={!!error}>
+              <InputLabel id="skupiny-label">Skupiny školení</InputLabel>
+              <Select
+                {...field}
+                labelId="skupiny-label"
+                label="Skupiny školení"
+                multiple
+                value={selectedCities}
+                renderValue={(selected) =>
+                  Array.isArray(selected) && selected.length > 0
+                    ? selected.join(",")
+                    : "Vyber skupiny školení"
+                }
+                onChange={(event) => {
+                  const value = event.target.value;
+                  const cities = Array.isArray(value)
+                    ? value
+                    : value.split(",");
+
+                  field.onChange(cities.join(","));
+                }}
+              >
+                {["C+E", "D+E"].map((city) => (
+                  <MenuItem key={city} value={city}>
+                    <Checkbox
+                      checked={selectedCities.includes(city)}
+                      size="small"
+                    />
+                    <ListItemText primary={city} />
+                  </MenuItem>
+                ))}
+              </Select>
+
+              {error?.message && (
+                <FormHelperText>{error.message}</FormHelperText>
+              )}
+            </FormControl>
+          );
+        }}
+      />
+    );
+  }
   while (
     unwrappedSchema instanceof z.ZodOptional ||
     unwrappedSchema instanceof z.ZodNullable ||
@@ -303,7 +369,12 @@ function FormField({
             error={!!error}
             helperText={error}
             fullWidth
-            slotProps={{ htmlInput: { suppressHydrationWarning: true } }}
+            slotProps={{
+              htmlInput: {
+                autoComplete: "email",
+                suppressHydrationWarning: true,
+              },
+            }}
             sx={(theme) => ({
               "& input:-webkit-autofill": {
                 WebkitBoxShadow: `0 0 0 100px ${theme.palette.background.paper} inset`,
