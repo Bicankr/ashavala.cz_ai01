@@ -241,20 +241,20 @@ importers:
         specifier: ^8.6.0
         version: 8.6.0(react@19.3.1)
       mongoose:
-        specifier: ^9.13.2
-        version: 9.13.2
+        specifier: ^9.13.3
+        version: 9.13.3
       mongoose-paginate-v2:
         specifier: ^1.9.5
-        version: 1.9.5(mongoose@9.13.2)
+        version: 1.9.5(mongoose@9.13.3)
       mysql2:
-        specifier: ^3.26.1
-        version: 3.26.1(@types/node@26.6.11)
+        specifier: ^3.26.3
+        version: 3.26.3(@types/node@26.6.11)
       next:
         specifier: 16.5.1
         version: 16.5.1(@babel/core@7.29.7)(@types/node@26.6.11)(babel-plugin-macros@3.1.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       nodemailer:
-        specifier: ^10.6.4
-        version: 10.6.4
+        specifier: ^10.6.5
+        version: 10.6.5
       pino:
         specifier: ^10.4.0
         version: 10.4.0
@@ -2302,8 +2302,8 @@ packages:
     resolution: {integrity: sha512-sgPbV0G7SfdW1XdEuNMokzJOT85GNx786itp6UiNmDvKGyxMSHbeyn4tMZBseOmGu2uOo5ByVgfjhaxkOBY71A==}
     engines: {node: '>=4.0.0'}
 
-  mongoose@9.13.2:
-    resolution: {integrity: sha512-feQdih/gpEsJmbsI/DkC8hHj6Fmh+HAh4ll7nezQx4eiKctKl8Yr6aQnDyQpsWDxCwbA3r/V5mr5vHEWfuwtqA==}
+  mongoose@9.13.3:
+    resolution: {integrity: sha512-sj+kV9KhmWNzLUPWfTTOYp9CXDYGDCzNncf7teP1kZDnPQBoBOOrBwpPgnVX0Rk7cq1dLn38w253Urxk4VDm8A==}
     engines: {node: '>=20.19.0'}
 
   mpath@0.8.4:
@@ -2321,8 +2321,8 @@ packages:
   ms@2.1.3:
     resolution: {integrity: sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==}
 
-  mysql2@3.26.1:
-    resolution: {integrity: sha512-oaKGziozCVXn3/UQyGIvtSqdWyjbPx04+7/p9QAWOmPkUVSirQpzYaiT6stQys2dOeakrHvM4q46YUXpmUkt8w==}
+  mysql2@3.26.3:
+    resolution: {integrity: sha512-L1wnFCebKgf4fe65PQ9LWhfl5E0v71Sw6kyk0ig9yCTKT3kcWi0Bucpy6xt9xPYmIRUfWQGRCr3r4Uhd3eisUQ==}
     engines: {node: '>= 8.0'}
     peerDependencies:
       '@types/node': '>= 8'
@@ -2369,8 +2369,8 @@ packages:
     resolution: {integrity: sha512-BdiKAgbfRlvfMq/XzO/AF9NPmaA8a+YpLAyAFTVFBj3gARrAIfWvNq7Q7NE4se3KgFu0KkrvQMxTS0XVnsGzHg==}
     engines: {node: '>=18'}
 
-  nodemailer@10.6.4:
-    resolution: {integrity: sha512-uyC6SAynzDI8ANWhtOHb0crABGYgcCGXDLaavYYIH/NqL8upzRfAL/SW8LXPPx93JVFAqKMV6TFTPTc1HfRvxQ==}
+  nodemailer@10.6.5:
+    resolution: {integrity: sha512-1ddDjFAIlMzUZv8U3Sfi8ajJetrJP1GBTDM2b6V6Kz9ootDcuuh/2hH5k59s3W27r6/egwAEU3i8ob9doNiE/g==}
     engines: {node: '>=20.0.0'}
 
   object-assign@4.1.1:
@@ -4821,18 +4821,18 @@ snapshots:
       bson: 7.3.3
       mongodb-connection-string-url: 7.0.2
 
-  mongoose-lean-virtuals@1.1.1(mongoose@9.13.2):
+  mongoose-lean-virtuals@1.1.1(mongoose@9.13.3):
     dependencies:
-      mongoose: 9.13.2
+      mongoose: 9.13.3
       mpath: 0.8.4
 
-  mongoose-paginate-v2@1.9.5(mongoose@9.13.2):
+  mongoose-paginate-v2@1.9.5(mongoose@9.13.3):
     dependencies:
-      mongoose-lean-virtuals: 1.1.1(mongoose@9.13.2)
+      mongoose-lean-virtuals: 1.1.1(mongoose@9.13.3)
     transitivePeerDependencies:
       - mongoose
 
-  mongoose@9.13.2:
+  mongoose@9.13.3:
     dependencies:
       '@standard-schema/spec': 1.1.0
       kareem: 3.4.1
@@ -4858,7 +4858,7 @@ snapshots:
 
   ms@2.1.3: {}
 
-  mysql2@3.26.1(@types/node@26.6.11):
+  mysql2@3.26.3(@types/node@26.6.11):
     dependencies:
       '@types/node': 26.6.11
       aws-ssl-profiles: 1.1.2
@@ -4910,7 +4910,7 @@ snapshots:
 
   node-releases@2.0.58: {}
 
-  nodemailer@10.6.4: {}
+  nodemailer@10.6.5: {}
 
   object-assign@4.1.1: {}
 

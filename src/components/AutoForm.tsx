@@ -303,6 +303,7 @@ function FormField({
             error={!!error}
             helperText={error}
             fullWidth
+            slotProps={{ htmlInput: { suppressHydrationWarning: true } }}
             sx={(theme) => ({
               "& input:-webkit-autofill": {
                 WebkitBoxShadow: `0 0 0 100px ${theme.palette.background.paper} inset`,

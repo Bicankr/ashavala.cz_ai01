@@ -37,7 +37,7 @@ export default async function ZahajeniKurzuTerminyNastenka() {
         {terminy.map((termin, i) => (
           <Stack direction={"row"} key={JSON.stringify(termin.datum)}>
             <Typography sx={{ width: 130, textAlign: "right" }}>
-              {dayjs(termin.datum).format("D.MM.YYYY HH:mm")}
+              {dayjs(termin.datum).format("D.M.YYYY HH:mm")}
             </Typography>
           </Stack>
         ))}

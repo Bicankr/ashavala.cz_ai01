@@ -44,7 +44,7 @@ export default function PrihlaskaVyberSkupin(props: TProps) {
     if (skupinyVlastnene?.includes(skupina.nazev)) return true;
     if (skupina.zakladniskupina) return false;
     let prunik = skupina.nadrazeneSkupiny.filter((f: TSkupinyVycet) =>
-      skupinyZadane.includes(f),
+      skupinyZadane?.includes(f),
     );
     if (prunik.length > 0) return true;
     prunik = skupina.vlastneneSkupiny.filter((f: TSkupinyVycet) =>
@@ -228,7 +228,7 @@ export default function PrihlaskaVyberSkupin(props: TProps) {
   };
 
   const isCheckedZadane = (skupinaNazev: TSkupinyVycet) => {
-    return skupinyZadane.includes(skupinaNazev);
+    return skupinyZadane?.includes(skupinaNazev);
   };
 
   const handleChangeVlastnene = (

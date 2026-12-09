@@ -29,23 +29,25 @@ import { AutoForm } from "./AutoForm";
 import PrihlaskaVyberSkupin from "./PrihlaskaVyberSkupin";
 
 export default function PrihlaskaClient() {
-  const defaultValuesTest: IZadatel = {
-    jmeno: "Franta",
-    prijmeni: "Vopršálek",
-    email: "pavel.zednik@gmail.com",
-    telefon: "732156547",
-    skupinyzadane: ["B+E"],
-    skupinyvlastnene: ["B"],
-    datumnarozeni: dayjs().format("2000-10-10"),
-    mistonarozeni: "Olomouc",
-    rodnecislo: "1234567890",
-    ulice: "Kozí",
-    obec: "Olomouc",
-    smerovacicislo: "77900",
-    obecniuradrp: "Olomouc",
-    statniobcanstvi: "CR",
-    dokladtotoznosti: "123456789",
-  } as IZadatel;
+  // const defaultValuesTest: IZadatel = {
+  //   jmeno: "Franta",
+  //   prijmeni: "Vopršálek",
+  //   email: "pavel.zednik@gmail.com",
+  //   telefon: "732156547",
+  //   skupinyzadane: ["B+E"],
+  //   skupinyvlastnene: ["B"],
+  //   datumnarozeni: dayjs().format("2000-10-10"),
+  //   mistonarozeni: "Olomouc",
+  //   rodnecislo: "1234567890",
+  //   ulice: "Kozí",
+  //   obec: "Olomouc",
+  //   smerovacicislo: "77900",
+  //   obecniuradrp: "Olomouc",
+  //   statniobcanstvi: "CR",
+  //   dokladtotoznosti: "123456789",
+  // } as IZadatel;
+
+  const defaultValuesTest = {} as IZadatel;
 
   const [defaultValues, setDefaultValues] = useState(defaultValuesTest);
 
@@ -126,7 +128,7 @@ export default function PrihlaskaClient() {
                       ? "přezkoušení"
                       : "školení začínajících řidičů"}{" "}
                 pro skupin
-                {skupinyZadane.length > 1 ? "y" : "u"}{" "}
+                {skupinyZadane?.length > 1 ? "y" : "u"}{" "}
                 {res.skupinyzadane?.join(", ")}.
               </Alert>
               <br />
