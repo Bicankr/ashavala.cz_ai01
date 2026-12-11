@@ -114,7 +114,7 @@ export default function Hero() {
               placeholder="Your email address"
               fullWidth
               slotProps={{
-                htmlInput: {
+                input: {
                   autoComplete: "off",
                   "aria-label": "Enter your email address",
                 },

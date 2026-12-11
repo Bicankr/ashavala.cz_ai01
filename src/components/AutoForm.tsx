@@ -20,8 +20,8 @@ import dayjs from "dayjs";
 import { Controller, Path, Resolver, useForm } from "react-hook-form"; // 'useForm' MUSÍ být z react-hook-form
 import { z } from "zod";
 import DateProvider from "./DateProvider";
-import NaseptavacObceRuian from "./NaseptavacObceRuian";
 import { TAddressDetail } from "./adress";
+import NaseptavacObceRuian from "./NaseptavacObceRuian";
 
 function majiShodu(poleA: string[], poleB: string[]) {
   const lenA = poleA?.length ?? 0;
@@ -90,13 +90,19 @@ export function AutoForm<T extends z.ZodObject<any>>(props: AutoFormProps<T>) {
     handleSubmit,
     formState: { errors, isValid, isSubmitting },
     getValues,
-    setValues,
+    setValue,
     watch,
   } = useForm<FormData>({
     mode: "onTouched",
     resolver: zodResolver(props.schema) as unknown as Resolver<FormData>,
     defaultValues: props.defaultValues as any,
   });
+
+  const setValues = (values: Record<string, unknown>) => {
+    Object.entries(values).forEach(([name, value]) => {
+      setValue(name as Path<FormData>, value as never);
+    });
+  };
 
   const onInvalid = (errors: unknown) => {
     console.error("VALIDACE SELHALA:", errors);
@@ -144,6 +150,13 @@ export function AutoForm<T extends z.ZodObject<any>>(props: AutoFormProps<T>) {
               sx={{ textTransform: "none" }}
             >
               {props.submitText}
+            </Button>
+            <Button
+              onClick={() => {
+                setValues({ obec: "obec" });
+              }}
+            >
+              ulice
             </Button>
             {/* <pre>{JSON.stringify(watch(), null, 2)}</pre> */}
             {/* //zobraz data formulare pro debug
@@ -224,7 +237,7 @@ function FormField({
               helperText={error}
               fullWidth
               slotProps={{
-                htmlInput: {
+                input: {
                   // Přidání automatické nápovědy pro prohlížeč při emailu
                   autoComplete: inputType === "email" ? "email" : undefined,
                 },
@@ -370,7 +383,7 @@ function FormField({
             helperText={error}
             fullWidth
             slotProps={{
-              htmlInput: {
+              input: {
                 autoComplete: "email",
                 suppressHydrationWarning: true,
               },
@@ -417,7 +430,7 @@ function FormField({
             helperText={error}
             fullWidth
             slotProps={{
-              htmlInput: {
+              input: {
                 // Přidání automatické nápovědy pro prohlížeč při emailu
                 autoComplete: inputType === "email" ? "email" : undefined,
               },

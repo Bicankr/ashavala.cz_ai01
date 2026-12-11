@@ -99,7 +99,7 @@ const Polozka = (props: TSkupinyData) => {
                 color: "whitesmoke",
               }}
             >
-              {props.cena}
+              {new Intl.NumberFormat("cs-CZ").format(props.cena)} Kč
             </Typography>
           </Box>
         </Stack>
