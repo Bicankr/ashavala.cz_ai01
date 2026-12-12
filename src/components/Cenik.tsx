@@ -91,20 +91,29 @@ const Polozka = (props: TSkupinyData) => {
           pl: 1,
         }}
       >
-        <Stack direction="row">
-          <div style={{ position: "relative", width: 300, height: 200 }}>
+        <Stack direction={{ xs: "column", md: "row" }}>
+          <Box
+            sx={{
+              position: "relative",
+              width: { xs: "100%", md: 200 },
+              height: { xs: 160, md: 200 },
+              flexShrink: 0,
+            }}
+          >
             <Image
               src={props.iconPath}
-              alt="Group B"
+              alt={`Skupina ${props.skupina}`}
               fill
-              sizes="300px"
-              // style={{ objectFit: "cover" }}
+              sizes="(max-width: 599px) 100vw, (max-width: 899px) 50vw, 200px"
+              style={{ objectFit: "contain" }}
             />
-          </div>
+          </Box>
 
           <Box
             sx={{
               width: "100%",
+              minWidth: 0,
+              px: 2,
             }}
           >
             <Typography
@@ -130,17 +139,27 @@ const Polozka = (props: TSkupinyData) => {
             <Link
               href={`/?skupina=${encodeURIComponent(skupina)}#prihlaska`}
               aria-label={`Přihlásit se na skupinu ${skupina}`}
-              style={{ textDecoration: "none" }}
+              style={{ display: "block", textDecoration: "none" }}
             >
               <Button
                 variant="contained"
                 sx={{
                   mb: 2,
+                  width: "100%",
+                  minHeight: 44,
                   textTransform: "none",
-                  backgroundColor: "rgb(55, 155, 255, 1)",
+                  whiteSpace: "normal",
+                  lineHeight: 1.3,
+                  color: "grey.900",
+                  background:
+                    "linear-gradient(135deg, #f5f5f5 0%, #bdbdbd 100%)",
+                  "&:hover": {
+                    background:
+                      "linear-gradient(135deg, #e0e0e0 0%, #a6a6a6 100%)",
+                  },
                 }}
               >
-                Přihlásit se do skupiny {skupina}
+                Přihláška pro skupinu {skupina}
               </Button>
             </Link>
           </Box>
