@@ -16,6 +16,7 @@ export type HeroSlide = {
   title: string;
   description: string;
   cta?: { label: string; href: string };
+  secondaryCta?: { label: string; href: string };
 };
 
 export default function Carousel({ slides }: { slides: readonly HeroSlide[] }) {
@@ -110,14 +111,27 @@ export default function Carousel({ slides }: { slides: readonly HeroSlide[] }) {
                   </Typography>
                   <Typography variant="body1">{slide.description}</Typography>
                   {slide.cta && (
-                    <Button
-                      component={"a"}
-                      href={odkaz}
-                      variant="contained"
-                      tabIndex={index === selected ? undefined : -1}
-                    >
-                      {slide.cta.label}
-                    </Button>
+                    <Stack direction="row" spacing={1} useFlexGap>
+                      <Button
+                        component={"a"}
+                        href={odkaz}
+                        variant="contained"
+                        tabIndex={index === selected ? undefined : -1}
+                      >
+                        {slide.cta.label}
+                      </Button>
+                      {slide.secondaryCta && (
+                        <Button
+                          component="a"
+                          href={slide.secondaryCta.href}
+                          variant="outlined"
+                          color="inherit"
+                          tabIndex={index === selected ? undefined : -1}
+                        >
+                          {slide.secondaryCta.label}
+                        </Button>
+                      )}
+                    </Stack>
                   )}
                 </Stack>
               </Box>

@@ -14,7 +14,7 @@ import {
   Typography,
 } from "@mui/material";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 interface IFormZadatel extends Partial<IZadatel> {
   rozsireni: boolean;
 }
@@ -35,6 +35,14 @@ export default function PrihlaskaVyberSkupin(props: TProps) {
     props.skupinyVlastnene,
   );
   const [skupinyZadane, setSkupinyZadane] = useState(props.skupinyZadane);
+
+  useEffect(() => {
+    setSkupinyVlastnene(props.skupinyVlastnene);
+  }, [props.skupinyVlastnene]);
+
+  useEffect(() => {
+    setSkupinyZadane(props.skupinyZadane);
+  }, [props.skupinyZadane]);
 
   const callBackZadane = (pSkupinyZadane: TSkupinyVycet[]) => {
     setSkupinyZadane(pSkupinyZadane);

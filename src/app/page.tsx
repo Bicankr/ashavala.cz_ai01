@@ -14,7 +14,7 @@ import { Stack } from "@mui/material";
 import { Suspense } from "react";
 
 type TProps = {
-  searchParams: Promise<{ img?: string }>;
+  searchParams: Promise<{ img?: string; skupina?: string | string[] }>;
 };
 
 export default function Page({ searchParams }: TProps) {
@@ -27,12 +27,13 @@ export default function Page({ searchParams }: TProps) {
 
 // Dynamická část: čte parametry konkrétního požadavku
 async function Content({ searchParams }: TProps) {
-  const { img } = await searchParams;
+  const { img, skupina } = await searchParams;
+  const vybranaSkupina = Array.isArray(skupina) ? skupina[0] : skupina;
 
-  return <Results />;
+  return <Results skupina={vybranaSkupina} />;
 }
 
-async function Results(props: { img?: string }) {
+async function Results(props: { img?: string; skupina?: string }) {
   return (
     <Stack>
       <AppAppBar />
@@ -41,7 +42,7 @@ async function Results(props: { img?: string }) {
       <Skupiny />
       <ONas />
       <Cenik />
-      <Prihlaska />
+      <Prihlaska skupina={props.skupina} />
       <Vozidla />
       <PrihlaskaSkoleni />
       <FAQ />

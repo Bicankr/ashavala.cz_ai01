@@ -31,6 +31,7 @@ export default function Home(props: { img?: string }) {
               title: "Autoškola Havala",
               description: "Komplexní autoškola",
               cta: { label: "Přihláška", href: "#prihlaska" },
+              secondaryCta: { label: "Ceník", href: "#cenik" },
             },
             {
               id: "vozidla",
@@ -38,6 +39,7 @@ export default function Home(props: { img?: string }) {
               title: "Autoškola Havala",
               description: "Moderní vozidla",
               cta: { label: "Prohlédnout", href: "/#vozidla" },
+              secondaryCta: { label: "Ceník", href: "#cenik" },
             },
             {
               id: "skoleni",
@@ -45,6 +47,7 @@ export default function Home(props: { img?: string }) {
               title: "Školení řidičů",
               description: "Školení řidičů",
               cta: { label: "Přihláška", href: "/#prihlaska" },
+              secondaryCta: { label: "Ceník", href: "#cenik" },
             },
             {
               id: "motorky",
@@ -52,6 +55,7 @@ export default function Home(props: { img?: string }) {
               title: "Výcvik pro skupiny A",
               description: "Výcvik pro skupiny A",
               cta: { label: "Přihláška", href: "/#prihlaska" },
+              secondaryCta: { label: "Ceník", href: "#cenik" },
             },
           ]}
         />
@@ -166,19 +170,32 @@ export const HeroText = () => {
             <br />
             Od první jízdy až ke zkoušce.
           </Typography>
-          <Link href="#prihlaska">
-            <Button
-              variant="contained"
-              sx={{
-                textTransform: "none",
-                backgroundColor: "rgb(55, 155, 255, 1)",
-                color: "white",
-                marginTop: "20px",
-              }}
-            >
-              Chci začít
-            </Button>
-          </Link>
+          <Stack direction="row" spacing={1} sx={{ mt: "20px" }}>
+            <Link href="#prihlaska">
+              <Button
+                variant="contained"
+                sx={{
+                  textTransform: "none",
+                  backgroundColor: "rgb(55, 155, 255, 1)",
+                  color: "white",
+                }}
+              >
+                Chci začít
+              </Button>
+            </Link>
+            <Link href="#cenik">
+              <Button
+                variant="outlined"
+                sx={{
+                  textTransform: "none",
+                  color: "white",
+                  borderColor: "white",
+                }}
+              >
+                Ceník
+              </Button>
+            </Link>
+          </Stack>
         </Box>
       </Box>
     </Container>

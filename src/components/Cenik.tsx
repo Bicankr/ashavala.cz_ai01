@@ -1,8 +1,32 @@
-import { Box, Container, Grid, Stack, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  Container,
+  Grid,
+  Stack,
+  Typography,
+} from "@mui/material";
 import { Oswald } from "next/font/google";
 import Image from "next/image";
+import Link from "next/link";
 import { SkupinyData, TSkupinyData } from "../lib/components";
 const oswald = Oswald({ subsets: ["latin"], weight: "400" });
+
+const skupinaDoPrihlasky = (skupina: string) => {
+  switch (skupina) {
+    case "A1/A2 rozšíření":
+      return "A2";
+    case "A2/A rozšíření":
+      return "A";
+    case "B foreign":
+      return "B";
+    case "B/D":
+    case "C/D":
+      return "D";
+    default:
+      return skupina;
+  }
+};
 
 export default async function Cenik() {
   "use cache";
@@ -52,6 +76,8 @@ export default async function Cenik() {
 }
 
 const Polozka = (props: TSkupinyData) => {
+  const skupina = skupinaDoPrihlasky(props.skupina);
+
   return (
     <Grid size={{ xs: 12, sm: 6 }}>
       <Box
@@ -101,6 +127,22 @@ const Polozka = (props: TSkupinyData) => {
             >
               {new Intl.NumberFormat("cs-CZ").format(props.cena)} Kč
             </Typography>
+            <Link
+              href={`/?skupina=${encodeURIComponent(skupina)}#prihlaska`}
+              aria-label={`Přihlásit se na skupinu ${skupina}`}
+              style={{ textDecoration: "none" }}
+            >
+              <Button
+                variant="contained"
+                sx={{
+                  mb: 2,
+                  textTransform: "none",
+                  backgroundColor: "rgb(55, 155, 255, 1)",
+                }}
+              >
+                Přihlásit se do skupiny {skupina}
+              </Button>
+            </Link>
           </Box>
         </Stack>
       </Box>

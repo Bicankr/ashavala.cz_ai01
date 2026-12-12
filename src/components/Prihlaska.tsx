@@ -1,10 +1,11 @@
-import { IZadatel } from "@/types/ZadatelType";
 import { Box, Container, Grid, Stack, Typography } from "@mui/material";
 import PrihlaskaClient from "./PrihlaskaClient";
 
-export default async function Prihlaska() {
-  "use cache";
-  const zadatel: IZadatel = {} as IZadatel;
+type TPrihlaskaProps = {
+  skupina?: string;
+};
+
+export default async function Prihlaska({ skupina }: TPrihlaskaProps) {
   return (
     <Box id="prihlaska" sx={{ mt: 5 }}>
       <Container sx={{ mt: 13 }}>
@@ -39,7 +40,7 @@ export default async function Prihlaska() {
               </Box>
             </Grid>
             <Stack sx={{ width: "100%" }}>
-              <PrihlaskaClient />
+              <PrihlaskaClient initialSkupina={skupina} />
             </Stack>
           </Grid>
         </Box>

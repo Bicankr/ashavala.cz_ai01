@@ -22,13 +22,17 @@ import {
   useTheme,
 } from "@mui/material";
 import dayjs from "dayjs";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { submitZadatel } from "../actions/ZadatelActions";
 import { AutoForm } from "./AutoForm";
 import PrihlaskaVyberSkupin from "./PrihlaskaVyberSkupin";
 
-export default function PrihlaskaClient() {
+export default function PrihlaskaClient({
+  initialSkupina,
+}: {
+  initialSkupina?: string;
+}) {
   // const defaultValuesTest: IZadatel = {
   //   jmeno: "Franta",
   //   prijmeni: "Vopršálek",
@@ -53,14 +57,31 @@ export default function PrihlaskaClient() {
 
   const [value, setValue] = React.useState("vycvik" as TTypSluzby);
   const [skupinyVlastnene, setSkupinyVlastnene] = useState(
-    defaultValues.skupinyvlastnene as TSkupinyVycet[],
+    (defaultValues.skupinyvlastnene as TSkupinyVycet[] | undefined) ?? [],
   );
   const [skupinyZadane, setSkupinyZadane] = useState(
-    defaultValues.skupinyzadane as TSkupinyVycet[],
+    (defaultValues.skupinyzadane as TSkupinyVycet[] | undefined) ?? [],
   );
   const [openVycvik, setOpenVycvik] = useState(false);
   const [res, setRes] = useState({} as IZadatel);
   const [typSluzby, setTypSluzby] = useState("vycvik" as TTypSluzby);
+
+  useEffect(() => {
+    const platneSkupiny: TSkupinyVycet[] = [
+      "AM",
+      "A1",
+      "A2",
+      "A",
+      "B",
+      "B+E",
+      "C",
+      "C+E",
+      "D",
+    ];
+    if (initialSkupina && platneSkupiny.includes(initialSkupina as TSkupinyVycet)) {
+      setSkupinyZadane([initialSkupina as TSkupinyVycet]);
+    }
+  }, [initialSkupina]);
 
   const callBack = (
     pSkupinyVlastnene: TSkupinyVycet[],
