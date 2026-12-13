@@ -19,8 +19,8 @@ import { DateField } from "@mui/x-date-pickers";
 import dayjs from "dayjs";
 import { Controller, Path, Resolver, useForm } from "react-hook-form"; // 'useForm' MUSÍ být z react-hook-form
 import { z } from "zod";
-import DateProvider from "./DateProvider";
 import { TAddressDetail } from "./adress";
+import DateProvider from "./DateProvider";
 import NaseptavacObceRuian from "./NaseptavacObceRuian";
 
 function majiShodu(poleA: string[], poleB: string[]) {
@@ -151,13 +151,7 @@ export function AutoForm<T extends z.ZodObject<any>>(props: AutoFormProps<T>) {
             >
               {props.submitText}
             </Button>
-            <Button
-              onClick={() => {
-                setValues({ obec: "obec" });
-              }}
-            >
-              ulice
-            </Button>
+
             {/* <pre>{JSON.stringify(watch(), null, 2)}</pre> */}
             {/* //zobraz data formulare pro debug
             <Box sx={{ mt: 2 }}>
