@@ -3,6 +3,7 @@ import { Oswald } from "next/font/google";
 import NabidkaPrace from './<Pictogram src="/Skupiny/D.svg" /NabidkaPrace';
 import DopravniPsycholog from "./DopravniPsycholog";
 import Etesty from "./Etesty";
+import ZahajeniKurzuInostranci from "./ZahajeniKurzuInostranci";
 import ZahajeniKurzuOstatni from "./ZahajeniKurzuOstatni";
 import ZahajeniKurzuTerminyNastenka from "./ZahajeniKurzuTerminyNastenka";
 
@@ -28,6 +29,7 @@ export default async function Nastenka() {
         >
           <ZahajeniKurzuTerminyNastenka />
           <ZahajeniKurzuOstatni />
+          <ZahajeniKurzuInostranci />
           <Etesty />
           <NabidkaPrace />
           <DopravniPsycholog />

@@ -12,7 +12,7 @@
     "@emotion/cache": "^11.14.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
-    "@hookform/resolvers": "^7.0.15",
+    "@hookform/resolvers": "^7.0.16",
     "@mui/icons-material": "^9.6.0",
     "@mui/lab": "9.0.0-beta.11",
     "@mui/material": "^9.6.0",
@@ -26,7 +26,7 @@
     "mongoose-paginate-v2": "^1.9.5",
     "mysql2": "^3.26.6",
     "next": "16.5.1",
-    "nodemailer": "^10.6.6",
+    "nodemailer": "^10.6.7",
     "pino": "^10.4.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -44,5 +44,5 @@
     "eslint-config-next": "16.5.1",
     "typescript": "^7.0.2"
   },
-  "packageManager": "pnpm@12.26.0"
+  "packageManager": "pnpm@12.29.0"
 }
